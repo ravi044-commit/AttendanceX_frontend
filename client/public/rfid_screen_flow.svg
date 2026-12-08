@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 680" width="100%" height="100%">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1e293b" />
+    </marker>
+    <filter id="shadow" x="-3%" y="-4%" width="106%" height="112%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.08" flood-color="#0f172a" />
+    </filter>
+  </defs>
+
+  <style>
+    .title-sec { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 15px; font-weight: 800; fill: #0f172a; letter-spacing: 0.5px; }
+    .label-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13.5px; font-weight: 600; fill: #334155; text-anchor: middle; }
+    .box-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 15px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+    .box-sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13px; font-weight: 600; fill: #334155; text-anchor: middle; }
+    .arrow-line { stroke: #1e293b; stroke-width: 2; fill: none; marker-end: url(#arrow); stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+
+  <!-- Background -->
+  <rect width="1100" height="680" fill="#ffffff" />
+
+  <!-- SECTION 1 HEADER -->
+  <text x="40" y="55" class="title-sec">SECTION 1 [HARDWARE LEVEL]</text>
+
+  <!-- 1. RC522 TAPPING NODE -->
+  <g id="node-rfid" filter="url(#shadow)">
+    <rect x="360" y="25" width="380" height="60" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+    <text x="550" y="50" class="box-title">Student / Employee Taps RFID Tag</text>
+    <text x="550" y="70" class="box-sub">on RC522 Reader</text>
+  </g>
+
+  <!-- ARROW: SPI PROTOCOL -->
+  <path d="M 550 85 L 550 140" class="arrow-line" />
+  <text x="610" y="117" class="label-text">SPI Protocol</text>
+
+  <!-- 2. RASPBERRY PI 3B NODE -->
+  <g id="node-rpi" filter="url(#shadow)">
+    <rect x="360" y="140" width="380" height="64" rx="8" ry="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="2" />
+    <text x="550" y="166" class="box-title">Raspberry Pi 3 Model B (RPi 3B)</text>
+    <text x="550" y="188" class="box-sub">Reads UID &amp; Sends HTTP POST</text>
+  </g>
+
+  <!-- ARROW: WI-FI / ETHERNET -->
+  <path d="M 550 204 L 550 268" class="arrow-line" />
+  <text x="690" y="240" class="label-text">Wi-Fi / Ethernet (HTTP POST API)</text>
+
+  <!-- SECTION 2 HEADER -->
+  <text x="40" y="280" class="title-sec">SECTION 2 [WEB PLATFORM / SCREEN FLOW LEVEL]</text>
+
+  <!-- WEB PLATFORM OUTER CONTAINER -->
+  <rect x="90" y="300" width="920" height="340" rx="14" ry="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" />
+  <text x="550" y="335" class="box-title" style="letter-spacing: 1px;">WEB PLATFORM</text>
+
+  <!-- CONNECTOR: 1 -> 2 -->
+  <path d="M 330 425 L 395 425" class="arrow-line" />
+
+  <!-- CONNECTOR: 2 -> 3 -->
+  <path d="M 645 425 L 710 425" class="arrow-line" />
+
+  <!-- CONNECTOR: 1 -> 4 (If Unregistered Card Tapped) -->
+  <path d="M 230 465 L 230 535" class="arrow-line" />
+  <text x="350" y="502" class="label-text">If Unregistered Card Tapped</text>
+
+  <!-- CONNECTOR: 3 -> 5 (Manage) -->
+  <path d="M 825 465 L 825 535" class="arrow-line" />
+  <text x="865" y="502" class="label-text">Manage</text>
+
+  <!-- CONNECTOR: 5 -> 4 (Manually Link UID to User Profile) -->
+  <path d="M 715 570 L 345 570" class="arrow-line" />
+  <text x="530" y="558" class="label-text">Manually Link UID to User Profile</text>
+
+  <!-- SCREEN 1: WELCOME SCREEN (LIVE TERMINAL) -->
+  <g id="screen-welcome" filter="url(#shadow)">
+    <rect x="130" y="390" width="200" height="72" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+    <text x="230" y="420" class="box-title">1. Welcome Screen</text>
+    <text x="230" y="442" class="box-sub">(Live Terminal Kiosk)</text>
+  </g>
+
+  <!-- SCREEN 2: USER LOGIN SCREEN -->
+  <g id="screen-login" filter="url(#shadow)">
+    <rect x="405" y="390" width="240" height="72" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+    <text x="525" y="420" class="box-title">2. User Login Screen</text>
+    <text x="525" y="442" class="box-sub">(Admin / Teacher / Staff)</text>
+  </g>
+
+  <!-- SCREEN 3: ADMIN / TEACHER DASHBOARD -->
+  <g id="screen-dashboard" filter="url(#shadow)">
+    <rect x="720" y="390" width="220" height="72" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+    <text x="830" y="420" class="box-title">3. Admin / Teacher</text>
+    <text x="830" y="442" class="box-sub">Dashboard</text>
+  </g>
+
+  <!-- SCREEN 4: CARD SYNC / NEW ENROLLMENT -->
+  <g id="screen-enrollment" filter="url(#shadow)">
+    <rect x="130" y="535" width="210" height="70" rx="8" ry="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="2" />
+    <text x="235" y="563" class="box-title">4. Card Sync / New</text>
+    <text x="235" y="585" class="box-sub">Enrollment Page</text>
+  </g>
+
+  <!-- SCREEN 5: ATTENDANCE REPORTS & LOGS -->
+  <g id="screen-reports" filter="url(#shadow)">
+    <rect x="720" y="535" width="220" height="70" rx="8" ry="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2" />
+    <text x="830" y="563" class="box-title">5. Attendance</text>
+    <text x="830" y="585" class="box-sub">Reports &amp; Logs</text>
+  </g>
+</svg>

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 420" width="100%" height="100%">
+  <defs>
+    <marker id="arrowhead" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1e293b" />
+    </marker>
+    <filter id="card-shadow" x="-4%" y="-6%" width="108%" height="118%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.08" flood-color="#0f172a" />
+    </filter>
+  </defs>
+
+  <style>
+    .node-text-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #0f172a; text-anchor: middle; dominant-baseline: middle; }
+    .node-text-sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 600; fill: #1e293b; text-anchor: middle; dominant-baseline: middle; }
+    .conn-line { stroke: #1e293b; stroke-width: 1.8; fill: none; marker-end: url(#arrowhead); stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+
+  <!-- Background -->
+  <rect width="1020" height="420" fill="#ffffff" />
+
+  <!-- CONNECTOR LINES -->
+  <!-- Login -> Dashboard -->
+  <path d="M 180 210 L 245 210" class="conn-line" />
+
+  <!-- Dashboard -> Admin -->
+  <path d="M 390 210 L 415 210 L 455 105 L 475 105" class="conn-line" />
+
+  <!-- Dashboard -> Faculty -->
+  <path d="M 390 210 L 475 210" class="conn-line" />
+
+  <!-- Dashboard -> Student -->
+  <path d="M 390 210 L 415 210 L 455 315 L 475 315" class="conn-line" />
+
+  <!-- Faculty -> Mark Present/Absent -->
+  <path d="M 645 210 L 695 210" class="conn-line" />
+
+  <!-- Admin -> Save & View Report -->
+  <path d="M 645 105 L 835 105 L 865 190" class="conn-line" />
+
+  <!-- Mark Present/Absent -> Save & View Report -->
+  <path d="M 825 210 L 865 210" class="conn-line" />
+
+  <!-- Student -> Save & View Report -->
+  <path d="M 645 315 L 835 315 L 865 230" class="conn-line" />
+
+  <!-- NODES -->
+  <!-- 1. LOGIN NODE -->
+  <g id="node-login" filter="url(#card-shadow)">
+    <rect x="50" y="178" width="130" height="64" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" />
+    <text x="115" y="210" class="node-text-title">Login</text>
+  </g>
+
+  <!-- 2. DASHBOARD NODE -->
+  <g id="node-dashboard" filter="url(#card-shadow)">
+    <rect x="250" y="178" width="140" height="64" rx="8" ry="8" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.8" />
+    <text x="320" y="210" class="node-text-title">Dashboard</text>
+  </g>
+
+  <!-- 3. ADMIN BRANCH -->
+  <g id="node-admin" filter="url(#card-shadow)">
+    <rect x="480" y="73" width="165" height="64" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8" />
+    <text x="562" y="96" class="node-text-sub">Manage Users /</text>
+    <text x="562" y="116" class="node-text-sub">Classes (Admin)</text>
+  </g>
+
+  <!-- 4. FACULTY BRANCH (STEP 1) -->
+  <g id="node-faculty" filter="url(#card-shadow)">
+    <rect x="480" y="178" width="165" height="64" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8" />
+    <text x="562" y="201" class="node-text-sub">Select Class, Subject</text>
+    <text x="562" y="221" class="node-text-sub">&amp; Date (Faculty)</text>
+  </g>
+
+  <!-- 5. FACULTY BRANCH (STEP 2: MARK ATTENDANCE) -->
+  <g id="node-mark" filter="url(#card-shadow)">
+    <rect x="700" y="178" width="125" height="64" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" />
+    <text x="762" y="201" class="node-text-sub">Mark Present /</text>
+    <text x="762" y="221" class="node-text-sub">Absent</text>
+  </g>
+
+  <!-- 6. STUDENT BRANCH -->
+  <g id="node-student" filter="url(#card-shadow)">
+    <rect x="480" y="283" width="165" height="64" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" />
+    <text x="562" y="306" class="node-text-sub">View My Attendance</text>
+    <text x="562" y="326" class="node-text-sub">(Student)</text>
+  </g>
+
+  <!-- 7. SAVE & VIEW REPORT (FINAL SINK) -->
+  <g id="node-report" filter="url(#card-shadow)">
+    <rect x="870" y="178" width="130" height="64" rx="8" ry="8" fill="#fed7aa" stroke="#ea580c" stroke-width="1.8" />
+    <text x="935" y="201" class="node-text-sub">Save &amp;</text>
+    <text x="935" y="221" class="node-text-sub">View Report</text>
+  </g>
+</svg>
